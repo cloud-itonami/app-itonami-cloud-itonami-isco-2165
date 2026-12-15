@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2165
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cartographysurveyorsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2165")
+  (:iri-base "https://itonami.cloud/ns/cartography-surveyor-support#")
+
+  (class :cartography-surveyor-support/SurveyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/surveyCode :cartography-surveyor-support/siteName :cartography-surveyor-support/collectedAt :cartography-surveyor-support/controlPointCount :cartography-surveyor-support/fieldSafetyScore :cartography-surveyor-support/isFieldComplete])
+    (:invariant "A SurveyRecord cannot transition to isFieldComplete=true unless all controlPointCount measurements have been captured and logged.")
+    (:meaning "governor"))
+
+  (class :cartography-surveyor-support/GisProduct
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/productType :cartography-surveyor-support/projectionSystem :cartography-surveyor-support/generatedAt :cartography-surveyor-support/geodeticAccuracyMeters :cartography-surveyor-support/isApprovedForRelease])
+    (:invariant "isApprovedForRelease may only be set to true by the CartographyGovernor after geodeticAccuracyMeters is within the project tolerance.")
+    (:meaning "governor"))
+
+  (class :cartography-surveyor-support/BoundaryDiscrepancyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/discrepancyType :cartography-surveyor-support/severityLevel :cartography-surveyor-support/detectedAt :cartography-surveyor-support/offsetDistanceMeters :cartography-surveyor-support/requiresSurveyorSignOff])
+    (:invariant "When severityLevel >= 4, requiresSurveyorSignOff must be true and the BoundaryDiscrepancyReport must be linked to a licensed surveyor author")
+    (:meaning "actor"))
+
+  (class :cartography-surveyor-support/CartographyGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/governorProfile :cartography-surveyor-support/reviewQueueDepth :cartography-surveyor-support/lastReviewAt :cartography-surveyor-support/autoApproveThreshold :cartography-surveyor-support/isGovernorActive])
+    (:invariant "isAuthorizedForField must be validated by the CartographyGovernor before the FieldActor may initiate any create-survey-record or flag-bounda")
+    (:meaning "governor"))
+
+  (class :cartography-surveyor-support/FieldActor
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/actorIdentity :cartography-surveyor-support/currentPhase :cartography-surveyor-support/lastHeartbeatAt :cartography-surveyor-support/activeTaskCount :cartography-surveyor-support/isAuthorizedForField])
+    (:invariant "Once an AuditLedgerEntry is appended, its recordedAt, actionType, and governorDecision fields are immutable; only new entries may follow in")
+    (:meaning "governor"))
+
+  (class :cartography-surveyor-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cartography-surveyor-support/DomainGovernedArtifact])
+    (:primary-key :cartography-surveyor-support/entityId)
+    (:required [:cartography-surveyor-support/entityId :cartography-surveyor-support/actionType :cartography-surveyor-support/actorIdentity :cartography-surveyor-support/governorDecision :cartography-surveyor-support/recordedAt :cartography-surveyor-support/ledgerSequence])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only record of a governed action, decision, or state transition within the cartography support system."))
+
+  (relation :cartography-surveyor-support/surveyRecordProducesGisProduct
+    (:from :cartography-surveyor-support/SurveyRecord)
+    (:to :cartography-surveyor-support/GisProduct)
+    (:foreign-key :cartography-surveyor-support/entityId))
+
+  (relation :cartography-surveyor-support/surveyRecordFlagsBoundaryDiscrepancy
+    (:from :cartography-surveyor-support/SurveyRecord)
+    (:to :cartography-surveyor-support/BoundaryDiscrepancyReport)
+    (:foreign-key :cartography-surveyor-support/entityId))
+
+  (relation :cartography-surveyor-support/fieldActorOperatesUnderGovernor
+    (:from :cartography-surveyor-support/FieldActor)
+    (:to :cartography-surveyor-support/CartographyGovernor)
+    (:foreign-key :cartography-surveyor-support/entityId))
+
+  (relation :cartography-surveyor-support/governorReviewsAuditLedgerEntry
+    (:from :cartography-surveyor-support/CartographyGovernor)
+    (:to :cartography-surveyor-support/AuditLedgerEntry)
+    (:foreign-key :cartography-surveyor-support/entityId))
+
+  (relation :cartography-surveyor-support/fieldActorGeneratesAuditLedgerEntry
+    (:from :cartography-surveyor-support/FieldActor)
+    (:to :cartography-surveyor-support/AuditLedgerEntry)
+    (:foreign-key :cartography-surveyor-support/entityId))
+
+  (action :cartography-surveyor-support/create-survey-record
+    (:target :cartography-surveyor-support/SurveyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new field survey record with site metadata and begins geodetic data collection."))
+
+  (action :cartography-surveyor-support/generate-gis-product
+    (:target :cartography-surveyor-support/GisProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives a map or GIS deliverable from one or more completed survey records and computes positional accuracy."))
+
+  (action :cartography-surveyor-support/flag-boundary-discrepancy
+    (:target :cartography-surveyor-support/BoundaryDiscrepancyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Documents an inconsistency between recorded boundary positions and physical markers, assigning severity and sign-off requirements."))
+
+  (action :cartography-surveyor-support/approve-gis-product
+    (:target :cartography-surveyor-support/GisProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-gated approval that marks a GIS product as ready for release after accuracy and completeness review."))
+
+  (action :cartography-surveyor-support/append-audit-ledger-entry
+    (:target :cartography-surveyor-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable, sequenced entry capturing a governed action, decision, or state transition."))
+
+)
