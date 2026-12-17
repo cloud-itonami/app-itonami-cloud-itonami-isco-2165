@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CartographyGovernor } from './CartographyGovernor.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2165ConceptNode } from './Isco2165ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldActor {
+export namespace Isco2165CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeTaskCount'
-    | 'actorIdentity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentPhase'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuthorizedForField'
-    | 'lastHeartbeatAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generatedEntries: AuditLedgerEntry.ObjectSet;
-    readonly governorAssignments: CartographyGovernor.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2165ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveTaskCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeTaskCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorIdentity'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorIdentity: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace FieldActor {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPhase'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentPhase: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace FieldActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthorizedForField'
+     *   display name: 'MappingRelation'
      */
-    readonly isAuthorizedForField: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeatAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace FieldActor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldActor, FieldActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2165CrosswalkEdge, Isco2165CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldActor.Props = keyof FieldActor.Props,
-  > = $Osdk.Instance<FieldActor, OPTIONS, K>;
+    K extends keyof Isco2165CrosswalkEdge.Props = keyof Isco2165CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2165CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldActor.Props = keyof FieldActor.Props,
+    K extends keyof Isco2165CrosswalkEdge.Props = keyof Isco2165CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldActor extends $ObjectTypeDefinition {
+export interface Isco2165CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldActor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2165CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldActor.ObjectSet;
-    props: FieldActor.Props;
-    linksType: FieldActor.Links;
-    strictProps: FieldActor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldActor';
-    description: 'The robotic agent that performs physical domain work including data collection, product drafting, and discrepancy flagging under governor oversight.';
-    displayName: 'Field Actor';
+    objectSet: Isco2165CrosswalkEdge.ObjectSet;
+    props: Isco2165CrosswalkEdge.Props;
+    linksType: Isco2165CrosswalkEdge.Links;
+    strictProps: Isco2165CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2165CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2165 concepts to external registries.';
+    displayName: 'ISCO-2165 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface FieldActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      governorAssignments: $ObjectMetadata.Link<CartographyGovernor, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2165ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveTaskCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeTaskCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorIdentity'
+       *   display name: 'ConceptNodeId'
        */
-      actorIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface FieldActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPhase'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface FieldActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthorizedForField'
+       *   display name: 'MappingRelation'
        */
-      isAuthorizedForField: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeatAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface FieldActor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldActor';
+    rid: 'ri.Isco2165CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldActor = {
+export const Isco2165CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldActor',
+  apiName: 'Isco2165CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldActor',
+    rid: 'ri.Isco2165CrosswalkEdge',
   },
-} satisfies FieldActor & { internalDoNotUseMetadata: { rid: string } } as FieldActor;
+} satisfies Isco2165CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2165CrosswalkEdge;

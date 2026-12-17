@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { BoundaryDiscrepancyReport } from './objects/BoundaryDiscrepancyReport.js';
-export { CartographyGovernor } from './objects/CartographyGovernor.js';
-export { FieldActor } from './objects/FieldActor.js';
-export { GisProduct } from './objects/GisProduct.js';
-export { SurveyRecord } from './objects/SurveyRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2165ConceptNode } from './objects/Isco2165ConceptNode.js';
+export { Isco2165CrosswalkEdge } from './objects/Isco2165CrosswalkEdge.js';
+export { Isco2165Receipt } from './objects/Isco2165Receipt.js';
+export { Isco2165SchemeEntry } from './objects/Isco2165SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
